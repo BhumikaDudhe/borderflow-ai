@@ -1,0 +1,10 @@
+{
+  "name": "borderflow-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npx tsx watch server/index.ts\" \"npx vite\"",
+    "build": "vite build"
+  }
+}
