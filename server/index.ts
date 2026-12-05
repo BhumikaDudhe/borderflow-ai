@@ -97,7 +97,7 @@ let sessionState: SessionState = {
   allowlistedContracts: [CONTRACTS.USDT, CONTRACTS.TEXTILE_REACTOR],
 };
 
-let erc8004AgentId: string | null = " 10252;
+let erc8004AgentId: string | null = "10252";
 const txHistory: TxRecord[] = [];
 
 const FX_RATES: Record<string, { rate: number; name: string; country: string }> = {
