@@ -424,7 +424,7 @@ export default function App() {
           <div className="nav-actions">
             <span className="celo-pill">
               <span className="live-dot" />
-              Celo Mainnet &middot; ID #{status?.erc8004.agentId || "10252"}
+              <span className="hide-mobile">Celo Mainnet &middot;</span> ID #{status?.erc8004.agentId || "10252"}
             </span>
 
             {view === "landing" ? (
@@ -433,7 +433,7 @@ export default function App() {
               </button>
             ) : (
               <button className="btn-outline btn-lime-sm" onClick={() => setView("landing")}>
-                <ArrowLeft size={14} /> Product Overview
+                <ArrowLeft size={14} /> <span className="hide-mobile">Overview</span>
               </button>
             )}
           </div>
@@ -480,7 +480,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Floating Live Agent Card (Inspired by TaskFlow Hero Widget) */}
+              {/* Floating Live Agent Card */}
               <div className="hero-agent-card">
                 <div className="agent-card-top">
                   <div className="agent-identity">
@@ -502,7 +502,7 @@ export default function App() {
 
                 <div className="task-bubble">
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <Sparkles size={18} color="#3b821e" />
+                    <Sparkles size={18} color="#3b821e" style={{ flexShrink: 0 }} />
                     <div>
                       <div style={{ fontWeight: 700, fontSize: "0.88rem" }}>
                         Settle Sao Paulo Leather Co. (INV-BR-204)
@@ -667,35 +667,36 @@ export default function App() {
           {/* DASHBOARD PREVIEW + SECURITY FIRST SECTION */}
           <section id="security" className="section-block">
             <div className="container showcase-split">
-              {/* Interactive Mini Console Preview */}
               <div className="mockup-frame">
                 <div className="mockup-sidebar">
                   <div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: "0.9rem", marginBottom: 20 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: "0.9rem" }}>
                       <Sparkles size={15} color="#c3f53c" /> BORDERFLOW
                     </div>
-                    <div className="mockup-nav-item active">
-                      <LayoutDashboard size={14} /> Overview
-                    </div>
-                    <div className="mockup-nav-item">
-                      <Send size={14} /> FX Payouts
-                    </div>
-                    <div className="mockup-nav-item">
-                      <KeyRound size={14} /> Permissions
-                    </div>
-                    <div className="mockup-nav-item">
-                      <Activity size={14} /> Audit Trail
+                    <div className="mockup-nav-list" style={{ marginTop: 14 }}>
+                      <div className="mockup-nav-item active">
+                        <LayoutDashboard size={14} /> Overview
+                      </div>
+                      <div className="mockup-nav-item">
+                        <Send size={14} /> FX Payouts
+                      </div>
+                      <div className="mockup-nav-item">
+                        <KeyRound size={14} /> Permissions
+                      </div>
+                      <div className="mockup-nav-item">
+                        <Activity size={14} /> Audit Trail
+                      </div>
                     </div>
                   </div>
 
-                  <div style={{ fontSize: "0.74rem", color: "#9ca3af" }}>
+                  <div style={{ fontSize: "0.74rem", color: "#9ca3af", marginTop: 12 }}>
                     <span className="live-dot" style={{ marginRight: 6 }} />
                     Agent #10252 Online
                   </div>
                 </div>
 
                 <div className="mockup-body">
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 14 }}>
                     <div>
                       <div style={{ fontWeight: 800, fontSize: "1rem" }}>Rohan&apos;s Export Studio</div>
                       <div style={{ fontSize: "0.76rem", color: "var(--ink-muted)" }}>Treasury ready on Celo Mainnet</div>
@@ -705,7 +706,7 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, marginBottom: 14 }}>
+                  <div className="mockup-metrics-grid">
                     <div className="mini-metric-box" style={{ background: "#fff" }}>
                       <div className="mini-metric-label">USDT Reserve</div>
                       <div className="mini-metric-val mono">{status?.balances.USDT ?? "0.0760"}</div>
@@ -729,6 +730,7 @@ export default function App() {
                           display: "flex",
                           justifyContent: "space-between",
                           alignItems: "center",
+                          gap: 8,
                           padding: "7px 0",
                           borderTop: "1px solid var(--border)",
                           fontSize: "0.76rem",
@@ -742,7 +744,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Security First Right Column */}
               <div>
                 <span className="section-pill">Security First</span>
                 <h2 className="section-title">
@@ -808,7 +809,7 @@ export default function App() {
               </div>
 
               <div className="proof-card">
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 14 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800 }}>
                     <CheckCircle2 size={20} color="#3b821e" /> Supplier Settlement Verified
                   </div>
@@ -892,44 +893,45 @@ export default function App() {
         /* INTERACTIVE TREASURY CONSOLE VIEW */
         <div className="console-shell">
           <div className="console-frame">
-            {/* Dark Charcoal Sidebar */}
             <aside className="console-sidebar">
               <div>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 800, fontSize: "1rem", marginBottom: 24, padding: "0 8px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 800, fontSize: "1rem", marginBottom: 16, padding: "0 8px" }}>
                   <Sparkles size={18} color="#c3f53c" /> BORDERFLOW AI
                 </div>
 
-                <button
-                  className={`sidebar-btn ${consoleTab === "overview" ? "active" : ""}`}
-                  onClick={() => setConsoleTab("overview")}
-                >
-                  <LayoutDashboard size={16} /> Treasury Overview
-                </button>
-                <button
-                  className={`sidebar-btn ${consoleTab === "payouts" ? "active" : ""}`}
-                  onClick={() => setConsoleTab("payouts")}
-                >
-                  <Send size={16} /> Textile FX Payouts
-                </button>
-                <button
-                  className={`sidebar-btn ${consoleTab === "permissions" ? "active" : ""}`}
-                  onClick={() => setConsoleTab("permissions")}
-                >
-                  <KeyRound size={16} /> Altana Guardrails
-                </button>
-                <button
-                  className={`sidebar-btn ${consoleTab === "activity" ? "active" : ""}`}
-                  onClick={() => setConsoleTab("activity")}
-                >
-                  <Activity size={16} /> Onchain Audit Log
-                </button>
+                <div className="console-nav-group">
+                  <button
+                    className={`sidebar-btn ${consoleTab === "overview" ? "active" : ""}`}
+                    onClick={() => setConsoleTab("overview")}
+                  >
+                    <LayoutDashboard size={16} /> Treasury Overview
+                  </button>
+                  <button
+                    className={`sidebar-btn ${consoleTab === "payouts" ? "active" : ""}`}
+                    onClick={() => setConsoleTab("payouts")}
+                  >
+                    <Send size={16} /> Textile FX Payouts
+                  </button>
+                  <button
+                    className={`sidebar-btn ${consoleTab === "permissions" ? "active" : ""}`}
+                    onClick={() => setConsoleTab("permissions")}
+                  >
+                    <KeyRound size={16} /> Altana Guardrails
+                  </button>
+                  <button
+                    className={`sidebar-btn ${consoleTab === "activity" ? "active" : ""}`}
+                    onClick={() => setConsoleTab("activity")}
+                  >
+                    <Activity size={16} /> Onchain Audit Log
+                  </button>
+                </div>
               </div>
 
               <div className="sidebar-agent-box">
                 <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 700, fontSize: "0.84rem" }}>
                   <span className="live-dot" /> Agent #{status?.erc8004.agentId || "10252"}
                 </div>
-                <div className="mono" style={{ fontSize: "0.74rem", color: "#9ca3af", marginTop: 6 }}>
+                <div className="mono" style={{ fontSize: "0.74rem", color: "#9ca3af" }}>
                   Tag: {status?.attributionTag || "celo_9e5ba543f6d4"}
                 </div>
                 <a
@@ -937,18 +939,17 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                   className="mono"
-                  style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.74rem", color: "#c3f53c", marginTop: 6, textDecoration: "none" }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.74rem", color: "#c3f53c", textDecoration: "none" }}
                 >
                   {shortAddr(status?.agentWallet)} <ExternalLink size={12} />
                 </a>
               </div>
             </aside>
 
-            {/* Light Cream Main Workspace */}
             <div className="console-main">
               <div className="console-header">
                 <div>
-                  <h1 style={{ fontSize: "1.45rem", fontWeight: 800, letterSpacing: "-0.02em" }}>
+                  <h1 style={{ fontSize: "clamp(1.2rem, 2.5vw, 1.45rem)", fontWeight: 800, letterSpacing: "-0.02em" }}>
                     Welcome back, Rohan&apos;s Export Studio
                   </h1>
                   <p style={{ fontSize: "0.86rem", color: "var(--ink-muted)" }}>
@@ -1053,7 +1054,7 @@ export default function App() {
                 <div
                   className="workspace-2-col"
                   style={{
-                    gridTemplateColumns: consoleTab === "overview" ? "1fr 1.15fr" : "1fr",
+                    gridTemplateColumns: consoleTab === "overview" ? undefined : "1fr",
                   }}
                 >
                   {(consoleTab === "overview" || consoleTab === "permissions") && (
@@ -1117,7 +1118,7 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div style={{ display: "flex", gap: 10 }}>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                           <button type="submit" className="btn-lime" style={{ flex: 1 }} disabled={loadingAction === "grant"}>
                             {loadingAction === "grant" ? "Authorizing..." : "3. Grant Scoped Session Key"}
                           </button>
@@ -1224,7 +1225,7 @@ export default function App() {
                               {estimatedLocal} {targetCurrency}
                             </div>
                           </div>
-                          <div className="mono" style={{ textAlign: "right", fontSize: "0.76rem" }}>
+                          <div className="mono" style={{ fontSize: "0.76rem" }}>
                             <div>1 USDT = {currentRate} {targetCurrency}</div>
                             <div style={{ color: "var(--ink-muted)" }}>Fee: 0.01% (1 bps)</div>
                           </div>
@@ -1262,7 +1263,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div style={{ overflowX: "auto" }}>
+                <div className="table-scroll">
                   <table className="audit-table">
                     <thead>
                       <tr>
