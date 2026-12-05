@@ -175,8 +175,8 @@ export async function fetchLiveMainnetFallback(): Promise<StatusData> {
       ),
     ]);
 
-    if (celoRes?.result) celoFormatted = (Number(BigInt(celoRes.result)) / 1e18).toFixed(4);
-    if (usdtRes?.result) usdtFormatted = (Number(BigInt(usdtRes.result)) / 1e6).toFixed(4);
+    if (celoRes?.result) celoFormatted = (parseInt(celoRes.result, 16) / 1e18).toFixed(4);
+    if (usdtRes?.result) usdtFormatted = (parseInt(usdtRes.result, 16) / 1e6).toFixed(4);
 
     if (Array.isArray(txRes?.items) && txRes.items.length > 0) {
       liveHistory = txRes.items.slice(0, 6).map((item: any, idx: number) => {
