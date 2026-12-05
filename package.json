@@ -8,26 +8,29 @@
     "build": "vite build"
   },
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "lucide-react": "^1.87.0",
-    "express": "^5.3.0",
+    "@altananetwork/sdk": "^1.2.0",
+    "@celo/attribution-tags": "^0.7.0",
+    "@remotion/player": "^4.0.548",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
-    "viem": "^2.58.10",
-    "@celo/attribution-tags": "^0.7.0",
-    "@altananetwork/sdk": "^1.2.0"
+    "express": "^5.3.0",
+    "lucide-react": "^1.87.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "remotion": "^4.0.548",
+    "viem": "^2.58.10"
   },
   "devDependencies": {
-    "vite": "^8.4.1",
-    "@vitejs/plugin-react": "^6.3.1",
-    "typescript": "^7.0.2",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@types/express": "^5.0.6",
-    "@types/cors": "^2.8.19",
-    "@types/node": "^26.6.11",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
     "tsx": "^4.23.15",
-    "concurrently": "^10.1.0"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   }
 }
